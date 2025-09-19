@@ -21,7 +21,7 @@ def get_final_price(pick_up_location, drop_location, booking_hour):
     price_per_km = get_price_per_km(booking_hour)
     return round(distance * price_per_km, 2)
 
-# --- Streamlit UI ---
+# --- Streamlit UI ----
 st.set_page_config(page_title="Uber Price Estimator", layout="wide")
 st.title("Uber Ride Price Estimator 🚕")
 
@@ -53,4 +53,5 @@ if st.button("Calculate Price"):
     distance = get_distance(pick_up_location, drop_location)
     
     st.success(f"### Estimated Price: **₹{final_price:.2f}**")
+
     st.info(f"Distance: **{distance:.2f} km**")
